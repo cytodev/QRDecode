@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.10)
+project(qrdecode-gtk)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(GTK4 REQUIRED gtk4)
+pkg_check_modules(ZBAR REQUIRED zbar)
+pkg_check_modules(OPENCV REQUIRED opencv4)
+
+include_directories(${GTK4_INCLUDE_DIRS} ${ZBAR_INCLUDE_DIRS} ${OPENCV_INCLUDE_DIRS})
+link_directories(${GTK4_LIBRARY_DIRS} ${ZBAR_LIBRARY_DIRS} ${OPENCV_LIBRARY_DIRS})
+
+add_executable(qrdecode-gtk
+    src/main.cpp
+    src/window.cpp
+    src/decoder.cpp
+)
+
+target_link_libraries(qrdecode-gtk ${GTK4_LIBRARIES} ${ZBAR_LIBRARIES} ${OPENCV_LIBRARIES})
+
+install(TARGETS qrdecode-gtk DESTINATION bin)
+install(FILES qrdecode-gtk.desktop DESTINATION share/applications)
+install(FILES icons/qrdecode.svg DESTINATION share/icons/hicolor/scalable/apps)

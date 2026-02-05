@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=QR Scanner
+Comment=Scan QR codes from images
+Exec=qrdecode-gtk
+Icon=qrdecode
+Terminal=false
+Categories=Utility;Graphics;
+Keywords=qr;scanner;barcode;

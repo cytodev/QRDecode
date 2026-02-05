@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     xml:space="preserve"
+     width="1000"
+     height="1000"
+     viewBox="194.5 1021.5 1000 1000">
+    <defs>
+        <path id="path-a"
+              d="M870.5 1697.5h32.96v32.96H870.5z" />
+
+        <path id="path-b"
+              d="M1062.5 1441.5h32.96v32.96h-32.96z" />
+
+        <path id="path-c"
+              d="M806.5 1281.5V1346.46h32.96v-96.96H806.5z" />
+
+        <path id="path-d"
+              d="M1063.46 1377.5H998.5v32h-32V1474.46h32.96v-64h96v-32.96z" />
+
+        <path id="path-e"
+              d="M1062.5 1537.5h-32v32h-31.04v-32h-32v-32h-32V1377.5h-160v-64h-32v-31.04h32v-64h64V1153.5h-32v-32H710.5v96h-31.04v-32h-32v-32h-32v-32H550.5v96.96h32v32h32.96v-32.96h-32v-31.04h63.04v32h32v32h32.96v-32h31.04v63.04h-32v32h-32v32h-31.04v-32h-32v-32H550.5v128h-31.04v-32H486.5v32h-31.04v-32H358.5v64h-32v32.96h32v32h32v63.04h-32V1634.46h32v32h32.96v-32h31.04v32H519.46v-32.96h-32v-31.04h32v-32.96h-96V1441.5h-32v-31.04h63.04v32h32v31.04h-32v32.96h32v32h96v63.04h-32v32.96h32.96v-32h64v-32.96h-32V1474.46h32V1409.5h-64V1314.46h31.04v64h64v64h32v31.04h-32v32.96h32v63.04h-32v32.96h32v32h32v31.04h-32V1730.46h32.96v-32h31.04v32h32v63.04h-32v32.96h32v32h32.96v-32h31.04v63.04h-32v32.96H1095.46V1793.5h-32.96v96H967.46v-32h-32v-31.04h64v-32h32v-32.96h-64v-63.04h31.04v32h96.96V1505.5h-32.96v32zm-319.04-383.04h31.04v31.04h-31.04v-31.04zM390.5 1473.5h-31.04v-31.04h31.04v31.04zm32 128.96v31.04h-31.04v-31.04h31.04zm64.96-192h31.04v31.04h-31.04v-31.04zm63.04 63.04v32h-63.04v-31.04h32v-32h31.04v31.04zm160-96h-31.04v-31.04h31.04v31.04zm160.96 32.96h31.04v31.04h-31.04v-31.04zm-160-96h31.04v31.04h-31.04v-31.04zm63.04 287.04h-63.04v-31.04h63.04v31.04zm32-96v32h-31.04v-32h-64v-31.04h32v-32.96h-32v-31.04h63.04v32h96v32h32v31.04h-32v64h-63.04v-31.04h32V1473.5H806.5v32zm128 384h-31.04v-31.04h31.04v31.04zm0-64h-63.04v-31.04h63.04v31.04zm0-128v64H839.46V1666.46H934.5v31.04zm0-96h-32v32H807.46v-31.04h64v-32h63.04v31.04zm0-64h-31.04v-31.04h31.04v31.04zm32 32h-31.04v-31.04h31.04v31.04zm64 128h-31.04v-31.04h31.04v31.04zm0-64h-63.04v-63.04h31.04v32h32v31.04zm32 32h-31.04v-31.04h31.04v31.04z" />
+
+        <path id="path-f"
+              d="M294.5 1569.5v96.96h32.96V1537.5H294.5z" />
+
+        <path id="path-g"
+              d="M647.46 1698.46h32V1633.5H646.5v32h-32v32.96h32z" />
+
+        <path id="path-h"
+              d="M550.5 1665.5h32.96v32.96H550.5z" />
+
+        <path id="path-i"
+              d="M775.46 1857.5h-32v-64h-64v-64H582.5v32h-32v96.96h32v64h32.96v-96h32v-32h31.04v96h32v32h96.96v-32.96h-32v-32zm-160.96-64v32h-31.04v-63.04h31.04v31.04z" />
+
+        <path id="path-j"
+              d="M294.5 1121.5v224h224v-224h-224zm192 192h-160v-160h160v160z" />
+
+        <path id="path-k"
+              d="M870.5 1121.5v224h224v-224h-224zm192 192h-160v-160h160v160z" />
+
+        <path id="path-l"
+              d="M294.5 1697.5v224h224v-224h-224zm192 192h-160v-160h160v160z" />
+
+        <path id="path-m"
+              d="M358.5 1185.5h96v96h-96z" />
+
+        <path id="path-n"
+              d="M934.5 1185.5h96v96h-96z" />
+
+        <path id="path-o"
+              d="M358.5 1761.5h96v96h-96z" />
+    </defs>
+
+    <clipPath id="clip-a">
+        <use xlink:href="#path-a"
+             overflow="visible" />
+    </clipPath>
+
+    <clipPath id="clip-b">
+        <use xlink:href="#path-b"
+             overflow="visible" />
+    </clipPath>
+
+    <clipPath id="clip-c">
+        <use xlink:href="#path-c"
+             overflow="visible" />
+    </clipPath>
+
+    <clipPath id="clip-d">
+        <use xlink:href="#path-d"
+             overflow="visible" />
+    </clipPath>
+
+    <clipPath id="clip-e">
+        <use xlink:href="#path-e"
+             overflow="visible" />
+    </clipPath>
+
+    <clipPath id="clip-f">
+        <use xlink:href="#path-f"
+             overflow="visible" />
+    </clipPath>
+
+    <clipPath id="clip-g">
+        <use xlink:href="#path-g"
+             overflow="visible" />
+    </clipPath>
+
+    <clipPath id="clip-h">
+        <use xlink:href="#path-h"
+             overflow="visible" />
+    </clipPath>
+
+    <clipPath id="clip-i">
+        <use xlink:href="#path-i"
+             overflow="visible" />
+    </clipPath>
+
+    <clipPath id="clip-j">
+        <use xlink:href="#path-j"
+             overflow="visible" />
+    </clipPath>
+
+    <clipPath id="clip-k">
+        <use xlink:href="#path-k"
+             overflow="visible" />
+    </clipPath>
+
+    <clipPath id="clip-l">
+        <use xlink:href="#path-l"
+             overflow="visible" />
+    </clipPath>
+
+    <clipPath id="clip-m">
+        <use xlink:href="#path-m"
+             overflow="visible" />
+    </clipPath>
+
+    <clipPath id="clip-n">
+        <use xlink:href="#path-n"
+             overflow="visible" />
+    </clipPath>
+
+    <clipPath id="clip-o">
+        <use xlink:href="#path-o"
+             overflow="visible" />
+    </clipPath>
+
+    <radialGradient id="gradient"
+                    cx="694.98"
+                    cy="1521.98"
+                    r="400.48"
+                    gradientUnits="userSpaceOnUse">
+        <stop offset="0"
+              style="stop-color:#96fafa" />
+
+        <stop offset="1"
+              style="stop-color:#0096f0" />
+    </radialGradient>
+
+    <path fill="#0096FA"
+          d="M1140.333 1021.5H248.667c-29.167 0-54.167 25-54.167 54.167v887.5c0 33.333 25 58.333 54.167 58.333h891.666c29.167 0 54.167-25 54.167-54.167v-887.5c0-33.333-25-58.333-54.167-58.333z" />
+
+    <path fill="#FAFAFA"
+          d="M1152.833 1938.167c0 25-20.833 41.666-41.666 41.666H277.833c-25 0-41.666-20.833-41.666-41.666v-833.334c0-25 20.833-41.666 41.666-41.666h833.334c25 0 41.666 20.833 41.666 41.666v833.334z" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-a)" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-b)" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-c)" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-d)" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-e)" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-f)" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-g)" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-h)" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-i)" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-j)" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-k)" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-l)" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-m)" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-n)" />
+
+    <path fill="url(#gradient)"
+          d="M294.5 1121.5h800.96v800.96H294.5z"
+          clip-path="url(#clip-o)" />
+</svg>
