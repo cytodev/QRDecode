@@ -10,18 +10,16 @@ void Window::load_image_from_file(const char *path) {
 
     gtk_text_buffer_set_text(text_buffer, result.c_str(), -1);
 
-    GdkPixbuf *pixbuf = gdk_pixbuf_new_from_file_at_scale(path, 300, 300, TRUE, nullptr);
+    GError     *error   = nullptr;
+    GdkTexture *texture = gdk_texture_new_from_file(g_file_new_for_path(path), &error);
 
-    if(pixbuf) {
-        GdkTexture *texture = gdk_texture_new_for_pixbuf(pixbuf);
-
+    if(texture) {
         gtk_image_set_from_paintable(GTK_IMAGE(image_widget), GDK_PAINTABLE(texture));
 
         gtk_image_set_pixel_size(GTK_IMAGE(image_widget), 300);
 
         gtk_widget_set_visible(drop_target_widget, FALSE);
 
-        g_object_unref(pixbuf);
         g_object_unref(texture);
     }
 }
@@ -42,22 +40,8 @@ void Window::process_clipboard_image() {
             if(fd != -1) {
                 close(fd);
 
-                int width  = gdk_texture_get_width(texture);
-                int height = gdk_texture_get_height(texture);
-
-                GdkPixbuf *pixbuf = gdk_pixbuf_new(GDK_COLORSPACE_RGB, TRUE, 8, width, height);
-
-                gdk_texture_download(texture, gdk_pixbuf_get_pixels(pixbuf), gdk_pixbuf_get_rowstride(pixbuf));
-
-                GError *save_error = nullptr;
-
-                gdk_pixbuf_save(pixbuf, temp_path, "png", &save_error, nullptr);
-
-                if(!save_error) {
+                if(gdk_texture_save_to_png(texture, temp_path))
                     window->load_image_from_file(temp_path);
-                }
-
-                g_object_unref(pixbuf);
 
                 unlink(temp_path);
             }
@@ -65,9 +49,8 @@ void Window::process_clipboard_image() {
             g_object_unref(texture);
         }
 
-        if(error) {
+        if(error)
             g_error_free(error);
-        }
     }, this);
 }
 
