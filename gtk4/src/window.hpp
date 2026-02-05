@@ -18,6 +18,12 @@ private:
               gpointer       user_data
     );
 
+    static void on_paste_button_clicked(GtkButton *button, gpointer user_data);
+    static gboolean on_key_pressed(GtkEventControllerKey *controller, guint keyval, 
+                                   guint keycode, GdkModifierType state, gpointer user_data);
+    void process_clipboard_image();
+    void load_image_from_file(const char *path);
+
 public:
     Window(GtkApplication *app);
 

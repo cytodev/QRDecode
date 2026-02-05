@@ -23,3 +23,6 @@ target_link_libraries(qrdecode-gtk ${GTK4_LIBRARIES} ${ZBAR_LIBRARIES} ${OPENCV_
 install(TARGETS qrdecode-gtk DESTINATION bin)
 install(FILES qrdecode-gtk.desktop DESTINATION share/applications)
 install(FILES icons/qrdecode.svg DESTINATION share/icons/hicolor/scalable/apps)
+install(FILES icons/qrdecode-256.png DESTINATION share/icons/hicolor/256x256/apps RENAME qrdecode.png)
+install(FILES icons/qrdecode-128.png DESTINATION share/icons/hicolor/128x128/apps RENAME qrdecode.png)
+install(FILES icons/qrdecode-48.png DESTINATION share/icons/hicolor/48x48/apps RENAME qrdecode.png)
