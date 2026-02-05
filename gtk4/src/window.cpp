@@ -19,6 +19,8 @@ void Window::load_image_from_file(const char *path) {
         gtk_image_set_pixel_size(GTK_IMAGE(image_widget), 300);
 
         gtk_widget_set_visible(drop_target_widget, FALSE);
+        
+        g_simple_action_set_enabled(clear_action, TRUE);
 
         g_object_unref(texture);
     }
@@ -58,6 +60,60 @@ void Window::on_paste_button_clicked(GtkButton *button, gpointer user_data) {
     Window *window = static_cast<Window*>(user_data);
 
     window->process_clipboard_image();
+}
+
+void Window::on_context_menu_paste(GSimpleAction *action, GVariant *parameter, gpointer user_data) {
+    Window *window = static_cast<Window*>(user_data);
+
+    window->process_clipboard_image();
+}
+
+void Window::on_context_menu_clear(GSimpleAction *action, GVariant *parameter, gpointer user_data) {
+    Window *window = static_cast<Window*>(user_data);
+
+    window->clear_image();
+}
+
+void Window::clear_image() {
+    gtk_image_clear(GTK_IMAGE(image_widget));
+    
+    gtk_text_buffer_set_text(text_buffer, "No QR code scanned yet", -1);
+    
+    gtk_widget_set_visible(drop_target_widget, TRUE);
+
+    g_simple_action_set_enabled(clear_action, FALSE);
+}
+
+void Window::show_context_menu(GtkGestureClick *gesture, int n_press, double x, double y, gpointer user_data) {
+    Window *window = static_cast<Window*>(user_data);
+
+    if(gtk_gesture_single_get_current_button(GTK_GESTURE_SINGLE(gesture)) != 3)
+        return;
+    
+    GMenu     *menu       = g_menu_new();
+    GMenuItem *paste_item = g_menu_item_new("Paste", "win.paste");
+    GMenuItem *clear_item = g_menu_item_new("Clear", "win.clear");
+    GtkWidget *popover    = gtk_popover_menu_new_from_model(G_MENU_MODEL(menu));
+
+    g_menu_item_set_attribute(paste_item, "accel", "s", "<Ctrl>v");
+
+    g_menu_append_item(menu, paste_item);
+    g_menu_append_item(menu, clear_item);
+
+    g_object_unref(paste_item);
+    g_object_unref(clear_item);
+
+    gtk_popover_set_has_arrow(GTK_POPOVER(popover), FALSE);
+    gtk_popover_set_autohide(GTK_POPOVER(popover), TRUE);
+
+    gtk_widget_set_parent(popover, GTK_WIDGET(gtk_event_controller_get_widget(GTK_EVENT_CONTROLLER(gesture))));
+
+    GdkRectangle rect = {(int)x, (int)y, 1, 1};
+
+    gtk_popover_set_pointing_to(GTK_POPOVER(popover), &rect);
+    gtk_popover_popup(GTK_POPOVER(popover));
+
+    g_object_unref(menu);
 }
 
 gboolean Window::on_key_pressed(
@@ -113,6 +169,17 @@ Window::Window(GtkApplication *app) {
     gtk_window_set_default_size(GTK_WINDOW(window), 320, 480);
     gtk_window_set_resizable(GTK_WINDOW(window), FALSE);
     gtk_window_set_icon_name(GTK_WINDOW(window), "qrdecode");
+    
+    GSimpleAction *paste_action = g_simple_action_new("paste", nullptr);
+    clear_action = g_simple_action_new("clear", nullptr);
+
+    g_signal_connect(paste_action, "activate", G_CALLBACK(on_context_menu_paste), this);
+    g_signal_connect(clear_action, "activate", G_CALLBACK(on_context_menu_clear), this);
+
+    g_action_map_add_action(G_ACTION_MAP(window), G_ACTION(paste_action));
+    g_action_map_add_action(G_ACTION_MAP(window), G_ACTION(clear_action));
+    
+    g_simple_action_set_enabled(clear_action, FALSE);
 
     GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
 
@@ -165,6 +232,14 @@ Window::Window(GtkApplication *app) {
     g_signal_connect(drop_target, "drop", G_CALLBACK(on_drop), this);
 
     gtk_widget_add_controller(drop_frame, GTK_EVENT_CONTROLLER(drop_target));
+
+    GtkGesture *right_click = gtk_gesture_click_new();
+
+    gtk_gesture_single_set_button(GTK_GESTURE_SINGLE(right_click), 3);
+
+    g_signal_connect(right_click, "released", G_CALLBACK(show_context_menu), this);
+
+    gtk_widget_add_controller(overlay, GTK_EVENT_CONTROLLER(right_click));
 
     GtkEventController *key_controller = gtk_event_controller_key_new();
 
