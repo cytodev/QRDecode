@@ -166,7 +166,7 @@ void Window::load_image_from_file(const char *path) {
         gtk_image_set_pixel_size(GTK_IMAGE(image_widget), 300);
 
         gtk_widget_set_visible(drop_target_widget, FALSE);
-        
+
         g_simple_action_set_enabled(clear_action, TRUE);
 
         g_object_unref(texture);
@@ -205,9 +205,9 @@ void Window::process_clipboard_image() {
 
 void Window::clear_image() {
     gtk_image_clear(GTK_IMAGE(image_widget));
-    
+
     gtk_text_buffer_set_text(text_buffer, "No QR code scanned yet", -1);
-    
+
     gtk_widget_set_visible(drop_target_widget, TRUE);
 
     g_simple_action_set_enabled(clear_action, FALSE);
@@ -220,7 +220,7 @@ Window::Window(GtkApplication *app) {
     gtk_window_set_default_size(GTK_WINDOW(window), 320, 480);
     gtk_window_set_resizable(GTK_WINDOW(window), FALSE);
     gtk_window_set_icon_name(GTK_WINDOW(window), "qrdecode");
-    
+
     GSimpleAction   *paste_action = g_simple_action_new("paste", nullptr);
     /* non-local */  clear_action = g_simple_action_new("clear", nullptr);
 
@@ -229,7 +229,7 @@ Window::Window(GtkApplication *app) {
 
     g_action_map_add_action(G_ACTION_MAP(window), G_ACTION(paste_action));
     g_action_map_add_action(G_ACTION_MAP(window), G_ACTION(clear_action));
-    
+
     g_simple_action_set_enabled(clear_action, FALSE);
 
     GtkWidget *vbox = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
@@ -264,7 +264,7 @@ Window::Window(GtkApplication *app) {
 
     gtk_widget_set_halign(drop_target_widget, GTK_ALIGN_CENTER);
     gtk_widget_set_valign(drop_target_widget, GTK_ALIGN_CENTER);
-    
+
     GtkWidget *label        = gtk_label_new("Drag and drop an image file here");
     GtkWidget *paste_button = gtk_button_new_with_label("Paste from Clipboard (Ctrl+V)");
 
