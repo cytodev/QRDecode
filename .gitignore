@@ -1,0 +1,155 @@
+### C ##########################################################################
+## Prerequisites ###############################################################
+*.d
+## Object files ################################################################
+*.o
+*.ko
+*.obj
+*.elf
+## Linker output ###############################################################
+*.ilk
+*.map
+*.exp
+## Precompiled Headers #########################################################
+*.gch
+*.pch
+## Libraries ###################################################################
+*.lib
+*.a
+*.la
+*.lo
+## Shared objects (inc. Windows DLLs) ##########################################
+*.dll
+*.so
+*.so.*
+*.dylib
+## Executables #################################################################
+*.exe
+*.out
+*.app
+*.i*86
+*.x86_64
+*.hex
+## Debug files #################################################################
+*.dSYM/
+*.su
+*.idb
+*.pdb
+## Kernel Module Compile Results ###############################################
+*.mod*
+*.cmd
+.tmp_versions/
+modules.order
+Module.symvers
+Mkfile.old
+dkms.conf
+
+### C++ ########################################################################
+## Compiled Object files #######################################################
+*.slo
+## Fortran module files ########################################################
+*.mod
+*.smod
+## Compiled Static libraries ###################################################
+*.lai
+
+### CMake ######################################################################
+CMakeLists.txt.user
+CMakeCache.txt
+CMakeFiles
+CMakeScripts
+Testing
+Makefile
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CTestTestfile.cmake
+_deps
+## CMake Patch #################################################################
+CMakeUserPresets.json
+
+### Editor specific directories and files ######################################
+/.buildpath
+/.cache
+/.idea
+/.metadata
+/.project
+/.settings
+/.vscode
+/nbproject
+atlassian*
+
+### Git ########################################################################
+# Created by git for backups
+*.orig
+# Created by git when using merge tools for conflicts
+*.BACKUP.*
+*.BASE.*
+*.LOCAL.*
+*.REMOTE.*
+*_BACKUP_*.txt
+*_BASE_*.txt
+*_LOCAL_*.txt
+*_REMOTE_*.txt
+# This file should be comitted with git add -f instead
+.gitattributes
+
+### Residual files #############################################################
+## Linux #######################################################################
+# temporary files created when a process still has a handle on a deleted file
+*~
+.fuse_hidden*
+# KDE directory preferences
+.directory
+# Linux trash folder which might appear on any partition or disk
+.Trash-*
+# .nfs files are created when a file is removed but is still being accessed
+.nfs*
+## MacOS #######################################################################
+# General
+.DS_Store
+.AppleDouble
+.LSOverride
+# Thumbnails
+._*
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+## Windows #####################################################################
+# Windows thumbnail cache files
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+# Dump file
+*.stackdump
+# Folder config file
+[Dd]esktop.ini
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+# Windows shortcuts
+*.lnk
+
+### Secrets ####################################################################
+## Never add these files, they can contain passwords or other sensitive data! ##
+
+### Your rules here ############################################################
+
+**/build/**
+**/icons/*.png
+
+###================#############################################################
+### Unignore rules #############################################################
+!**/.gitkeep
+!**/.htaccess
