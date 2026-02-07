@@ -28,6 +28,52 @@ gboolean Window::on_drop(
                 g_free(path);
             }
         }
+    } else if(G_VALUE_HOLDS(value, G_TYPE_STRING)) {
+        const char *uri = g_value_get_string(value);
+
+        if(uri) {
+            if(g_str_has_prefix(uri, "file://")) {
+                GFile *file = g_file_new_for_uri(uri);
+
+                char *path = g_file_get_path(file);
+
+                if(path) {
+                    window->load_image_from_file(path);
+
+                    g_free(path);
+                }
+
+                g_object_unref(file);
+            } else if(g_str_has_prefix(uri, "http://") || g_str_has_prefix(uri, "https://")) {
+                GFile *remote_file = g_file_new_for_uri(uri);
+
+                char temp_path[] = "/tmp/qrdecode_download_XXXXXX.png";
+
+                int fd = mkstemps(temp_path, 4);
+
+                if(fd != -1) {
+                    close(fd);
+
+                    GFile  *local_file = g_file_new_for_path(temp_path);
+                    GError *error      = nullptr;
+
+                    if(g_file_copy(remote_file, local_file, G_FILE_COPY_OVERWRITE, nullptr, nullptr, nullptr, &error)) {
+                        window->load_image_from_file(temp_path);
+                    } else {
+                        if(error)
+                            g_error_free(error);
+                    }
+
+                    unlink(temp_path);
+
+                    g_object_unref(local_file);
+                }
+
+                g_object_unref(remote_file);
+            } else if(g_file_test(uri, G_FILE_TEST_EXISTS)) {
+                window->load_image_from_file(uri);
+            }
+        }
     }
 
     return TRUE;
@@ -93,7 +139,12 @@ void Window::show_context_menu(GtkGestureClick *gesture, int n_press, double x, 
 
     gtk_widget_set_parent(popover, GTK_WIDGET(gtk_event_controller_get_widget(GTK_EVENT_CONTROLLER(gesture))));
 
-    GdkRectangle rect = {(int)x, (int)y, 1, 1};
+    GdkRectangle rect = {
+        (int)x,
+        (int)y,
+        1,
+        1
+    };
 
     gtk_popover_set_pointing_to(GTK_POPOVER(popover), &rect);
     gtk_popover_popup(GTK_POPOVER(popover));
@@ -227,7 +278,16 @@ Window::Window(GtkApplication *app) {
 
     gtk_overlay_add_overlay(GTK_OVERLAY(overlay), drop_target_widget);
 
-    GtkDropTarget *drop_target = gtk_drop_target_new(GDK_TYPE_FILE_LIST, GDK_ACTION_COPY);
+    GType types[] = {
+        GDK_TYPE_FILE_LIST,
+        G_TYPE_STRING
+    };
+
+    GtkDropTarget *drop_target = gtk_drop_target_new(G_TYPE_INVALID, GDK_ACTION_COPY);
+
+    gtk_drop_target_set_gtypes(drop_target, types, 2);
+
+    gtk_drop_target_set_preload(drop_target, TRUE);
 
     g_signal_connect(drop_target, "drop", G_CALLBACK(on_drop), this);
 
